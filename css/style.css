@@ -6,13 +6,20 @@
 }
 
 /* header text */
+#header img {
+    width: 160px;
+    margin-bottom: -60px;
+    margin-left: -500px;
+}
 #header h1 {
     font-size: 60px;
+    margin-top: -0px;
+    margin-bottom: -0px;
 }
 #header p {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 20px;
-    margin-top: -80px;
+    margin-top: -50px;
     margin-bottom: 70px;
     margin-left: 720px;
     font-weight: bold;
@@ -72,8 +79,9 @@
     text-align: right;
 }
 
+
 /* detail page background */
-#content2 {
+#content_detail {
     background-image: linear-gradient(to bottom, rgb(188, 215, 235), rgb(181, 225, 210));
     height: 380px;
     display: flex;
@@ -81,14 +89,14 @@
 }
 
 /* detail page image */
-#content2 div img {
+#content_detail div img {
     border-radius: 10px;
     width: 310px;
     justify-content: center;
 }
 
 /* detail page item */
-#content2 div {
+#content_detail div {
   background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 10px 10px 15px rgb(1, 25, 77);
@@ -100,21 +108,21 @@
 }
 
 /* detail page price */
-#content2 div h3 {
+#content_detail div h3 {
     font-size: 25px;
     margin-top: -200px;
     margin-left: 340px;
 }
 
 /* detail page description */
-#content2 div p {
+#content_detail div p {
     font-size: 15px;
     margin-top: -15px;
     margin-left: 340px;
 }
 
 /* detail page purchase button */
-#content2 div h5 {
+#content_detail div a.purchase {
     font-size: 20px;
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
@@ -127,10 +135,11 @@
     width: 115px;
     padding: 10px;
     margin-left: 340px;
+    text-decoration: none;
 }
 
 /* detail page link */
-#content2 div a {
+#content_detail div a {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
     margin-left: 520px;
