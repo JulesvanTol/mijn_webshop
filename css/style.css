@@ -28,44 +28,44 @@
 /* products display background */
 #content {
     background-image: linear-gradient(to bottom, rgb(188, 215, 235), rgb(181, 225, 210));
-    height: 600px;
+    
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
 }
 
 /* products display items */
-#content div {
+#content div.product {
   background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 10px 10px 15px rgb(1, 25, 77);
-  margin: 20px;
+  margin: 100px 30px 100px 30px;
   padding: 10px;
   font-size: 24px;
-  height: 180px;
+  
 }
 
 /* product images */
-#content div img {
+#content div.product img {
     border-radius: 10px;
     width: 150px;
 }
 
 /* product display names */
-#content div h3 {
+#content div.product h3 {
     font-size: 25px;
     margin-top: 5px;
+    margin-bottom: 10px;
 }
 
 /* product display price */
-#content div p {
+#content div.product p {
     font-size: 20px;
-    margin-top: -30px;
-    margin-bottom: -5px;
+    
 }
 
 /* product display link */
-#content div a {
+#content div.product a {
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
     font-size: 15px;
@@ -80,67 +80,96 @@
 }
 
 
-/* detail page background */
-#content_detail {
-    background-image: linear-gradient(to bottom, rgb(188, 215, 235), rgb(181, 225, 210));
-    height: 380px;
-    display: flex;
-    justify-content: center;
-}
-
-/* detail page image */
-#content_detail div img {
-    border-radius: 10px;
-    width: 310px;
-    justify-content: center;
-}
-
 /* detail page item */
-#content_detail div {
+div.detail {
+  width: 850px;
   background-color: #ffffff;
   border-radius: 10px;
   box-shadow: 10px 10px 15px rgb(1, 25, 77);
-  margin-top: 60px;
+  margin: 60px 0 60px 0;
   padding: 10px;
   font-size: 24px;
-  height: 210px;
-  justify-content: center;
+  
 }
 
+/* detail page image */
+#content div.detail img {
+    border-radius: 10px;
+    width: 400px;
+    float: left;
+}
+
+#content .detail-text {
+    float: right;
+    width: 445px;
+    padding: 0;
+    margin: 0;
+}
+
+div.detail h3 {
+    font-size: 55px;
+    margin: 0 0 0 10px;
+    
+}
 /* detail page price */
-#content_detail div h3 {
-    font-size: 25px;
-    margin-top: -200px;
-    margin-left: 340px;
+div.detail h4.price {
+    font-size: 30px;
+    margin-left: 10px;
+    margin-top: 0px;
+    margin-bottom: 80px;
 }
 
-/* detail page description */
-#content_detail div p {
-    font-size: 15px;
-    margin-top: -15px;
-    margin-left: 340px;
-}
 
 /* detail page purchase button */
-#content_detail div a.purchase {
-    font-size: 20px;
+div.detail a.purchase {
+    font-size: 30px;
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
-    margin-top: 30px;
-    margin-bottom: -40px;
-    margin-left: 0px;
     background-color: #1f19c2;
     color: #ffffff;
     border-radius: 5px;
-    width: 115px;
     padding: 10px;
-    margin-left: 340px;
     text-decoration: none;
+    margin: 0 10px 0 10px;
+
+    width: 200px;
 }
 
 /* detail page link */
-#content_detail div a {
+div.detail a.back {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 15px;
-    margin-left: 520px;
+    width: 200px;
+    margin-top: -15px;
+    margin-left: 110px;
+}
+
+
+.formulier {
+    max-width: 400px;
+}
+
+/* Elk veld: label boven het invoervak, ruimte eronder */
+.veld {
+    margin-bottom: 15px;
+}
+
+.veld label {
+    display: block;          /* label op een eigen regel */
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+/* Alle invoervelden even breed */
+.veld input,
+.veld select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+#voorwaarden {
+    width: auto;
+    float: right;
 }
