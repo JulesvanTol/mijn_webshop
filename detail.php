@@ -6,12 +6,13 @@ include "includes/db.php";
 include 'includes/header.php';
 
 
-$product_id = (int) $_GET['id'];
+$id = (int) $_GET['id'] ?? 0;
 
-if( $product_id > 0 ) {
+if( $id > 0 ) {
 
-    $product = $pdo->query("SELECT * FROM producten WHERE id=".$product_id)->fetchAll();
-    $product = $product[0];
+$stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
+$stmt->execute([$id]);
+$product = $stmt->fetch();
 
 }
 
@@ -27,6 +28,7 @@ if( $product_id > 0 ) {
         <h3><?php echo $product['naam']; ?></h3>
 
         <h4 class="price">&euro; <?=$product['prijs']?></h4>
+         <p><?php echo $product['omschrijving']?></p>
         <a class="purchase" href="bestellen.php">BUY HERE!</a>
          <a class="back" href="index.php">&raquo; go back</a>
 
