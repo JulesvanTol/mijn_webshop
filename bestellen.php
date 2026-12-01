@@ -5,13 +5,22 @@ include "includes/db.php";
 
 include 'includes/header.php';
 
+$id = (int) $_GET['id'] ?? 0;
 
+if( $id > 0 ) {
+
+    $stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
+    $stmt->execute([$id]);
+    $product = $stmt->fetch();
+
+}
 
 ?>
 <div> 
-    <h2>Bestellen: Clownfish </h2>
+    <h2>Bestellen: <?=$product['naam']?> </h2>
 
-    <form class="formulier">
+    <form action="bedankt.php" method="post" class="formulier">
+        <input type="hidden" name="product_id" value="<?php echo $product['id']; ?>">
 
     <div class="veld">
         <label for="voornaam">Voornaam</label>

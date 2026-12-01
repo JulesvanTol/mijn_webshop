@@ -10,9 +10,9 @@ $id = (int) $_GET['id'] ?? 0;
 
 if( $id > 0 ) {
 
-$stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
-$stmt->execute([$id]);
-$product = $stmt->fetch();
+    $stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
+    $stmt->execute([$id]);
+    $product = $stmt->fetch();
 
 }
 
@@ -29,7 +29,7 @@ $product = $stmt->fetch();
 
         <h4 class="price">&euro; <?=$product['prijs']?></h4>
          <p><?php echo $product['omschrijving']?></p>
-        <a class="purchase" href="bestellen.php">BUY HERE!</a>
+        <a class="purchase" href="bestellen.php?id=<?php echo $product['id']; ?>">BUY HERE!</a>
          <a class="back" href="index.php">&raquo; go back</a>
 
     </div>
