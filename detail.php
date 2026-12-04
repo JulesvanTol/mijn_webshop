@@ -8,17 +8,15 @@ include 'includes/header.php';
 
 $id = (int) $_GET['id'] ?? 0;
 
-if( $id > 0 ) {
+$stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
+$stmt->execute([$id]);
+$product = $stmt->fetch();
 
-    $stmt = $pdo->prepare("SELECT * FROM producten WHERE id = ?");
-    $stmt->execute([$id]);
-    $product = $stmt->fetch();
+if( $product === false ): ?>
 
-}
+<p> Product niet gevonden :&lt; </p>
 
-
-?>
-
+<? else: ?>
 
 <!-- detail page. -->
 <div class="detail">
@@ -37,5 +35,6 @@ if( $id > 0 ) {
 </div>
 
 <?php 
+endif;
 
 include 'includes/footer.php';

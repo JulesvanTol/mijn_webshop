@@ -15,6 +15,7 @@ if( count($producten) > 0 ) :
     <div class="product">
         <img src="images/<?php echo $product['afbeelding']; ?>" alt="een fishy">
         <h3><?php echo $product['naam']; ?></h3>
+        <span class="grootte grootte-<?=$product['grootte']?>"><?=$product['grootte']?></span>
         <p>&euro; <?=$product['prijs']?></p>
         <a href="detail.php?id=<?php echo $product['id']; ?>">&raquo; view here</a>
     </div>
