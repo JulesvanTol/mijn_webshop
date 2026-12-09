@@ -1,3 +1,13 @@
+:root {
+    --font-size: "Concert One", sans-serif;
+    --font-buy: "Knewave", system-ui;
+}
+
+@keyframes pop-in {
+ 0% {opacity: 0; transform: translateY(30px); }
+ 100% {opacity: 1; transform: translateY(0); }
+}
+
 /* header background */
 #header {
     background-color: #ffffff;
@@ -28,9 +38,10 @@
 /* products display background */
 #content {
     background-image: linear-gradient(to bottom, rgb(188, 215, 235), rgb(181, 225, 210));
-    
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    /* aantal kolommen wordt dynamisch aangepast met de breedte van het venster */
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    gap: 5px;
     justify-content: center;
 }
 
@@ -43,18 +54,24 @@
   padding: 10px;
   font-size: 24px;
   transition: all 0.3s;
-  
+  animation: pop-in 0.6s ease-out backwards;
 }
+#content div.product:nth-child(2) { animation-delay: 0.1s; }
+#content div.product:nth-child(3) { animation-delay: 0.2s; }
+#content div.product:nth-child(4) { animation-delay: 0.3s; }
+#content div.product:nth-child(5) { animation-delay: 0.4s; }
+#content div.product:nth-child(6) { animation-delay: 0.5s; }
 #content div.product:hover {
     transform: translateY(-8px);
     box-shadow: 15px 15px 20px rgb(1, 25, 77);
 }
 
 
+
 /* product images */
 #content div.product img {
     border-radius: 10px;
-    width: 150px;
+    width: 100%;
 }
 
 /* product display names */
@@ -66,8 +83,8 @@
 
 .grootte {
    margin: 0;
-   font-family: Arial, Helvetica, sans-serif;
-   font-size: 12px; 
+   font-family: var(--font-size);
+   font-size: 15px; 
    font-weight: bold;
    background-color: black;
    color: white;
@@ -155,7 +172,7 @@ div.detail h4.price {
 /* detail page purchase button */
 div.detail a.purchase {
     font-size: 30px;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: var(--font-buy);
     font-weight: bold;
     background-image: linear-gradient(to bottom, #7d45ff, #7d45ff); 
     color: #ffffff;
