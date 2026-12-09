@@ -42,9 +42,13 @@
   margin: 100px 30px 100px 30px;
   padding: 10px;
   font-size: 24px;
+  transition: all 0.3s;
   
 }
-
+#content div.product:hover {
+    transform: translateY(-8px);
+    box-shadow: 15px 15px 20px rgb(1, 25, 77);
+}
 
 
 /* product images */
@@ -153,14 +157,17 @@ div.detail a.purchase {
     font-size: 30px;
     font-family: Arial, Helvetica, sans-serif;
     font-weight: bold;
-    background-color: #1f19c2;
+    background-image: linear-gradient(to bottom, #7d45ff, #7d45ff); 
     color: #ffffff;
     border-radius: 5px;
     padding: 10px;
     text-decoration: none;
     margin: 0 10px 0 10px;
-
+    transition: all 0.3s;
     width: 200px;
+}
+div.detail a.purchase:hover {
+    background-image: linear-gradient(to bottom, rgb(255, 146, 84), rgb(255, 60, 138));
 }
 
 /* detail page link */
