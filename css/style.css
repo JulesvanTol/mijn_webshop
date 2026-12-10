@@ -40,7 +40,7 @@
     background-image: linear-gradient(to bottom, rgb(188, 215, 235), rgb(181, 225, 210));
     display: grid;
     /* aantal kolommen wordt dynamisch aangepast met de breedte van het venster */
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); 
+    grid-template-columns: repeat(auto-fill, minmax(220px, 220px)); 
     gap: 5px;
     justify-content: center;
 }
@@ -71,10 +71,18 @@
 /* product images */
 #content div.product img {
     border-radius: 10px;
-    width: 100%;
+    width: 150px;
 }
 
 /* product display names */
+#content div.product h3::after {
+    content: "";
+    display: block;
+    width: 120px;
+    height: 4px;
+    background-color: black;
+    margin-top: 3px;
+}
 #content div.product h3 {
     font-size: 25px;
     margin-top: 5px;
@@ -92,14 +100,23 @@
    border-radius: 5px; 
 }
 
+.grootte-small::before {
+    content: "🦐";
+}
 .grootte-small {
     background-color: rgb(48, 212, 144);
 }
 
+.grootte-medium::before {
+    content: "🐟";
+}
 .grootte-medium {
     background-color: rgb(241, 217, 84);
 }
 
+.grootte-large::before {
+    content: "🐳";
+}
 .grootte-large {
     background-color: rgb(185, 18, 68);
 }
@@ -135,14 +152,14 @@ div.detail {
   margin: 60px 0 60px 0;
   padding: 10px;
   font-size: 24px;
-  
+  float: center;
 }
 
 /* detail page image */
 #content div.detail img {
     border-radius: 10px;
     width: 400px;
-    float: left;
+    float: center;
 }
 
 #content .detail-text {
@@ -228,4 +245,9 @@ div.detail a.back {
 
 .bedankt-text {
     text-align: center;
+}
+
+#content {
+    display: flex;
+    float: center;
 }
