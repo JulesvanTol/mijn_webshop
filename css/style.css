@@ -35,6 +35,32 @@
     font-weight: bold;
 }
 
+.kraskaart {
+    position: relative;
+    background-image: linear-gradient(135deg, #bbb, #eee, #999);
+    width: 100px;
+    height: 60px;
+    position: absolute;
+    inset: 20;
+    margin-bottom: 30px;
+    transition-delay: 999s;
+}
+.kraskaart p {
+    opacity: 0%;
+}
+.kraskaart :hover {
+opacity: 100%;
+transition: all 2s;
+}
+.kraskaart :not(:hover) {
+opacity: 0%;
+transition: all 2s;
+transition-delay: 999s;
+}
+.kraskaart p #kraslaag {
+    opacity: 0%;
+}
+
 /* products display background */
 #content {
     background-image: linear-gradient(to bottom, rgb(188, 215, 235), rgb(181, 225, 210));
